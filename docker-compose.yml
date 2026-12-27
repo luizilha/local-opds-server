@@ -1,0 +1,31 @@
+services:
+  opds-rs:
+    build:
+      context: .
+      network: host
+    container_name: local-opds-server-rust
+    restart: unless-stopped
+    ports:
+      - "8081:8081"
+    env_file:
+      - .env
+    user: "1000:1000"
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      - PORT=8081
+      - LIBRARY_PATH=/books
+      - SCAN_INTERVAL_SECONDS=5
+      - COVER_CACHE_BYTES=16777216
+    deploy:
+      resources:
+        limits:
+          memory: 45M
+          pids: 200
+    volumes:
+      - "/home/luizilha/Books:/books:ro"

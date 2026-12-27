@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aetheris - Biblioteca OPDS Local</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/web/style.css">
+</head>
+<body>
+    <div class="glow-bg"></div>
+
+    <!-- HEADER (estilo Pinterest: logo + busca + ações) -->
+    <header class="main-header">
+        <div class="header-logo">
+            <div class="logo-icon">
+                <i class="fa-solid fa-book-open-reader"></i>
+            </div>
+            <div class="logo-text">
+                <h1>Aetheris</h1>
+                <p class="subtitle">Acervo Digital</p>
+            </div>
+        </div>
+
+        <div class="search-wrapper">
+            <i class="fa-solid fa-magnifying-glass search-icon"></i>
+            <input type="text" id="search-input" placeholder="Buscar por título, autor ou tags...">
+            <button id="clear-search" class="clear-search-btn" style="display: none;" title="Limpar busca">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <div class="header-actions">
+            <div class="server-status" title="Servidor OPDS online">
+                <span class="status-indicator online"></span>
+                <span class="status-text">Online</span>
+            </div>
+            <button id="theme-toggle" class="theme-toggle" title="Alternar tema">
+                <i class="fa-solid fa-sun"></i>
+            </button>
+            <button id="help-toggle" class="theme-toggle" title="Como conectar o e-Reader">
+                <i class="fa-solid fa-circle-question"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- TOOLBAR (filtros + contagem) -->
+    <section class="controls-panel">
+        <div class="filters-wrapper">
+            <div class="select-wrapper">
+                <i class="fa-solid fa-user-feather select-icon"></i>
+                <select id="author-filter">
+                    <option value="">Todos os Autores</option>
+                </select>
+            </div>
+
+            <div class="select-wrapper">
+                <i class="fa-solid fa-tag select-icon"></i>
+                <select id="tag-filter">
+                    <option value="">Todas as Tags</option>
+                </select>
+            </div>
+        </div>
+
+        <span class="count-label"><span id="books-count-badge">0</span> livros</span>
+    </section>
+
+    <!-- MASONRY BOOK GRID (foco nas capas) -->
+    <main>
+        <div id="loading-spinner" class="loading-container">
+            <div class="spinner"></div>
+            <p>Carregando acervo digital...</p>
+        </div>
+
+        <div id="books-grid" class="books-grid" style="display: none;">
+            <!-- Book Cards will be rendered here dynamically -->
+        </div>
+
+        <!-- Empty State -->
+        <div id="empty-state" class="empty-state" style="display: none;">
+            <div class="empty-icon"><i class="fa-solid fa-hourglass-empty"></i></div>
+            <h3>Nenhum livro encontrado</h3>
+            <p>Tente ajustar sua busca ou limpar os filtros aplicados.</p>
+            <button id="reset-filters-btn" class="btn btn-primary">Limpar Filtros</button>
+        </div>
+    </main>
+
+    <!-- HELP MODAL (Como conectar o e-Reader) -->
+    <div id="help-modal" class="modal-overlay" aria-hidden="true">
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="help-modal-title">
+            <div class="modal-header">
+                <h3 id="help-modal-title"><i class="fa-solid fa-wifi text-primary"></i> Conectar e-Reader</h3>
+                <button id="help-close" class="modal-close" title="Fechar">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p class="modal-desc">Adicione este endereço de catálogo OPDS no seu e-Reader (KOReader, Kindle, Kobo, etc.) para baixar seus livros diretamente:</p>
+                <div class="url-copy-box">
+                    <code id="opds-url">http://carregando...</code>
+                    <button id="copy-btn" title="Copiar Link" class="btn-action">
+                        <i class="fa-regular fa-copy"></i>
+                    </button>
+                </div>
+                <div class="guide-item">
+                    <strong><i class="fa-solid fa-mobile-screen-button"></i> KOReader:</strong>
+                    <span>Menu → Procurar → Catálogo OPDS → Adicionar novo.</span>
+                </div>
+                <div class="guide-item">
+                    <strong><i class="fa-solid fa-circle-info"></i> Rede Local:</strong>
+                    <span>Certifique-se de que o e-Reader e este computador estão na mesma rede Wi-Fi.</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>Aetheris OPDS Server &bull; Desenvolvido localmente para compartilhamento de livros digitais</p>
+    </footer>
+
+    <script src="/web/app.js"></script>
+</body>
+</html>
