@@ -1918,7 +1918,7 @@ fn find_web_dir() -> PathBuf {
 }
 
 fn run_server() {
-    let library_path_env = env::var("LIBRARY_PATH").unwrap_or_else(|_| "/home/luiz/Books".to_string());
+    let library_path_env = env::var("LIBRARY_PATH").unwrap_or_else(|_| "./books".to_string());
     let library_path = if Path::new(&library_path_env).is_absolute() {
         PathBuf::from(&library_path_env)
     } else {
